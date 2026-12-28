@@ -7,7 +7,7 @@ function Nav() {
       <div className="wrap nav-row">
         <a href="#" className="wm grad nav-wm">axis</a>
         <nav className="nav-links">
-          <a href="#ventures" className="mono">Ventures</a>
+          <a href="#werk" className="mono">Werk</a>
           <a href="#model" className="mono">Model</a>
           <a href="#studio" className="mono">Studio</a>
           <a href="#contact" className="mono">Contact</a>
@@ -24,15 +24,46 @@ function Hero() {
       <div className="hero-grain" aria-hidden="true" />
       <div className="hero-dim" aria-hidden="true" />
       <div className="wrap hero-inner">
-        <p className="mono hero-fade" style={{ animationDelay: "0ms" }}>Venture studio · Twente, NL</p>
+        <p className="mono hero-fade" style={{ animationDelay: "0ms" }}>Studio · Twente, NL</p>
         <h1 className="display display-hero hero-h1">
-          <span className="hero-h1-line">Een studio die platformen</span>{" "}
-          <span className="hero-h1-line hero-h1-cursive grad">bouwt én verkoopt.</span>
+          <span className="hero-h1-line">Een studio die meedenkt</span>{" "}
+          <span className="hero-h1-line hero-h1-cursive grad">én bouwt.</span>
         </h1>
         <p className="hero-sub hero-fade" style={{ animationDelay: "460ms" }}>
-          Axis bouwt platformen samen met mensen die hun branche kennen. Jij weet wat de markt
-          nodig heeft, wij bouwen het product. Van eerste idee tot iets dat verkoopt.
+          De meeste tooling strandt niet op techniek, maar op de vraag erachter. Axis begint bij het
+          bedrijf: wat loopt stroef, waar verdwijnt tijd, wat mist er echt. Daarna bouwen we het, in
+          weken.
         </p>
+      </div>
+    </section>
+  )
+}
+
+function Cols({ items, delay }) {
+  return (
+    <div className="model-cols">
+      {items.map((c, i) => (
+        <div key={c.title} className="model-col" data-reveal style={{ transitionDelay: `${delay + i * 80}ms` }}>
+          {c.n && <p className="mono model-col-n" style={{ animationDelay: `${delay + i * 80}ms` }}>{c.n}</p>}
+          <p className="display display-md model-col-title">{c.title}</p>
+          <p className="model-col-body">{c.body}</p>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function WatWeDoen() {
+  const cols = [
+    { title: "Interne tooling", body: "Dashboards, pipelines en workflows die nu in Excel en losse tools rondzwerven. Eén plek waar het klopt, gebouwd om het proces van dit bedrijf, niet om een standaardpakket." },
+    { title: "AI waar het werkt", body: "Repeterend werk automatiseren, informatie ontsluiten, agents die een taak echt afmaken. Geen AI om de AI, wel waar het uren scheelt." },
+    { title: "Platformen en apps", body: "Van eerste idee tot werkend product. Webapplicaties, klantportalen, interne platformen." },
+  ]
+  return (
+    <section id="wat-we-doen" className="section">
+      <div className="wrap">
+        <p className="mono section-label" data-reveal>Wat we doen</p>
+        <Cols items={cols} delay={80} />
       </div>
     </section>
   )
@@ -85,11 +116,11 @@ function StaydVisual() {
   )
 }
 
-function Ventures() {
+function Werk() {
   return (
-    <section id="ventures" className="section">
+    <section id="werk" className="section">
       <div className="wrap">
-        <p className="mono section-label" data-reveal>Ventures</p>
+        <p className="mono section-label" data-reveal>Werk</p>
         <div className="ventures">
           <article
             className="venture venture-stayd"
@@ -149,7 +180,7 @@ function Ventures() {
           </article>
         </div>
         <p className="mono ventures-more" data-reveal style={{ transitionDelay: "240ms" }}>
-          Meer ventures in ontwikkeling.
+          Eigen producten, gebouwd om te bewijzen dat het kan.
         </p>
       </div>
     </section>
@@ -158,27 +189,19 @@ function Ventures() {
 
 function Model() {
   const cols = [
-    { n: "i", title: "Bouwen", body: "Een werkend product in weken, niet kwartalen. Geen roadmap-theater. We bouwen wat nodig is om te toetsen of het idee klopt, met de nieuwste technieken waar die het product beter of de bouw sneller maken." },
-    { n: "ii", title: "Lanceren", body: "De eerste betalende klant is het bewijs, niet een pilot of een intentieverklaring. Zonder omzet is er geen validatie." },
-    { n: "iii", title: "Partneren", body: "Voor elk domein een partner die het kent. Wij brengen de bouw en de snelheid, zij de kennis van de markt." },
+    { n: "i", title: "Doorgronden", body: "Eerst het bedrijf in. Welke processen lopen stroef, waar verdwijnt tijd, wat mist er echt. Geen aannames en geen rapport van honderd pagina's." },
+    { n: "ii", title: "Bouwen", body: "Een werkend product in weken, niet kwartalen. Geen roadmap-theater. We bouwen wat nodig is om te toetsen of het klopt, met de nieuwste technieken waar die het product beter of de bouw sneller maken." },
+    { n: "iii", title: "Overdragen", body: "Het moet draaien zonder ons. Tooling die blijft werken als wij weg zijn, geen afhankelijkheid die elk kwartaal terugkomt op de factuur." },
   ]
   return (
     <section id="model" className="section">
       <div className="wrap">
         <p className="mono section-label" data-reveal>Model</p>
         <p className="display display-statement model-statement" data-reveal style={{ transitionDelay: "80ms" }}>
-          Wij bouwen in weken, lanceren met de eerste betalende klant als bewijs, en partneren met
-          wie het domein kent.
+          Wij beginnen bij het vraagstuk, bouwen in weken wat daaruit volgt, en leveren iets op dat
+          zonder ons blijft draaien.
         </p>
-        <div className="model-cols">
-          {cols.map((c, i) => (
-            <div key={c.n} className="model-col" data-reveal style={{ transitionDelay: `${160 + i * 80}ms` }}>
-              <p className="mono model-col-n" style={{ animationDelay: `${160 + i * 80}ms` }}>{c.n}</p>
-              <p className="display display-md model-col-title">{c.title}</p>
-              <p className="model-col-body">{c.body}</p>
-            </div>
-          ))}
-        </div>
+        <Cols items={cols} delay={160} />
       </div>
     </section>
   )
@@ -187,8 +210,9 @@ function Model() {
 function Studio() {
   const facts = [
     { k: "Basis", v: "Twente, NL" },
-    { k: "Achtergrond", v: "Vijftien jaar commercieel leiderschap, snijvlak business en technologie" },
-    { k: "Netwerk", v: "Specialisten voor maatwerk, per venture samengesteld" },
+    { k: "Werkgebied", v: "Oost-Nederland en remote" },
+    { k: "Achtergrond", v: "Vijftien jaar commerciële en technische rollen" },
+    { k: "Netwerk", v: "Specialisten voor maatwerk, per opdracht samengesteld" },
     { k: "Entiteit", v: "Eenmanszaak · KVK 42061969" },
   ]
   return (
@@ -196,12 +220,13 @@ function Studio() {
       <div className="wrap studio-grid">
         <div>
           <p className="display display-statement studio-statement" data-reveal>
-            Vijftien jaar commercieel leiderschap op het snijvlak van business en technologie.
-            Bouwen en verkopen zijn voor mij nooit twee aparte vakken geweest.
+            Vijftien jaar in commerciële en technische rollen, van senior consultant tot directie.
+            Een bedrijf doorgronden en er iets voor bouwen zijn voor mij nooit twee aparte vakken
+            geweest.
           </p>
           <p className="studio-network" data-reveal style={{ transitionDelay: "80ms" }}>
             Voor wat de studio zelf niet bouwt, staat een netwerk van specialisten klaar. Per
-            venture samengesteld, niet vooraf vastgelegd.
+            opdracht samengesteld, niet vooraf vastgelegd.
           </p>
         </div>
         <dl className="studio-facts">
@@ -250,7 +275,8 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <Ventures />
+        <WatWeDoen />
+        <Werk />
         <Model />
         <Studio />
         <Contact />

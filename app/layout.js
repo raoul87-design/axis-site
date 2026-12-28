@@ -33,8 +33,8 @@ const dmMono = DM_Mono({
 })
 
 const SITE_URL = "https://axisapp.nl"
-const TITLE = "Axis — Platformen bouwen met wie de branche kent"
-const DESCRIPTION = "Axis is een venture studio uit Twente. Wij bouwen platformen samen met mensen die hun branche kennen, van eerste idee tot een product dat verkoopt."
+const TITLE = "Maatwerk software en interne tooling laten bouwen | Axis, Twente"
+const DESCRIPTION = "Axis doorgrondt je bedrijf en bouwt de tooling die ontbreekt. Interne dashboards, AI-automatisering en maatwerk webapplicaties. Gevestigd in Twente, werkzaam door heel Nederland."
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
