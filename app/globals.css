@@ -151,6 +151,8 @@ button:focus-visible {
 /* ── Start states for Motion.js — without JS or with reduced motion everything just shows ── */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   [data-reveal],
+  .frag-check,
+  .frag-time,
   .hero-h1-line {
     opacity: 0;
   }
@@ -290,18 +292,304 @@ button:focus-visible {
   }
 }
 
-/* ── Wat we doen: scroll-driven dots ── */
-.order-grid {
-  display: block;
-  width: 100%;
-  height: 280px;
-  margin-bottom: 48px;
+/* ── Wat we doen: panels ── */
+.services {
+  padding: var(--space-6) 0;
 }
 
-@media (max-width: 679.98px) {
-  .order-grid {
-    height: 200px;
-    margin-bottom: 32px;
+.services-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+
+.services-head .section-label {
+  margin-bottom: 0;
+}
+
+.services-progress {
+  display: none;
+  gap: var(--space-1);
+}
+
+.services-progress span {
+  width: 48px;
+  height: 2px;
+  background: var(--line);
+}
+
+.services-progress i {
+  display: block;
+  height: 100%;
+  background: var(--txt);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.services-panels {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.service {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.service > * {
+  min-width: 0;
+}
+
+.service-title {
+  margin: var(--space-2) 0;
+  color: var(--txt);
+  font-size: clamp(38px, 4vw, 54px);
+  font-variation-settings: "opsz" 72;
+  line-height: 1.1;
+}
+
+.service-body {
+  max-width: 46ch;
+  color: var(--dim);
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+@media (min-width: 900px) {
+  .service {
+    grid-template-columns: 42% 50%;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+/* Panels share one cell while pinned — keep this query equal to PIN in Motion.js. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) and (min-width: 900px) and (min-height: 620px) {
+  .services-progress {
+    display: flex;
+  }
+
+  .service {
+    grid-area: 1 / 1;
+    position: relative;
+  }
+
+  .service + .service {
+    opacity: 0;
+  }
+
+  .service .frag {
+    height: 100%;
+  }
+}
+
+/* ── UI-fragmenten (product-tokens, los van de Axis-tokens) ── */
+.frag {
+  container-type: inline-size;
+  display: grid;
+  align-items: center;
+  min-height: 380px;
+  padding: 24px;
+  border: 1px solid #1e2823;
+  border-radius: 18px;
+  background: #0d110f;
+  color: #edf2ee;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.frag-card {
+  border: 1px solid #1e2823;
+  border-radius: 12px;
+  background: #121815;
+  padding: 14px;
+}
+
+.frag-dim {
+  color: #8d9a93;
+  font-size: 12px;
+}
+
+.frag-dash {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+
+.frag-kpi {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.frag-value {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.frag-chart {
+  grid-column: span 3;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.frag-chart svg {
+  width: 100%;
+  height: 130px;
+}
+
+.frag-actions {
+  grid-column: span 3;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.frag-action {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.frag-action i {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.frag-agent {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 15px;
+}
+
+.frag-bubble {
+  align-self: flex-end;
+  max-width: 84%;
+  padding: 12px 16px;
+  border-radius: 16px 16px 4px 16px;
+  background: #1e2823;
+}
+
+.frag-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+}
+
+.frag-step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.frag-box {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border: 1px solid #2f3d36;
+  border-radius: 50%;
+}
+
+.frag-check {
+  box-sizing: content-box;
+  margin: -1px;
+  padding: 5px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+.frag-phone {
+  justify-self: center;
+  width: 250px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 16px 16px;
+  border: 1px solid #2f3d36;
+  border-radius: 30px;
+  background: #121815;
+}
+
+.frag-phone-title {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.frag-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #1e2823;
+}
+
+.frag-row i {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  opacity: 0.85;
+}
+
+.frag-button {
+  margin-top: 6px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #22c55e;
+  color: #08130c;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Pinned on a taller window: let the visuals fill it. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) and (min-width: 900px) and (min-height: 760px) {
+  .frag {
+    min-height: min(100vh - 330px, 560px);
+  }
+
+  .frag-chart svg {
+    height: min(100vh - 590px, 270px);
+  }
+
+  .frag-agent {
+    zoom: 1.18;
+  }
+
+  .frag-phone {
+    zoom: 1.2;
+  }
+}
+
+@media (max-width: 680px) {
+  .frag {
+    min-height: 0;
+    padding: 16px;
+  }
+}
+
+/* Too narrow for everything: two KPIs and a full-width chart. */
+@container (max-width: 400px) {
+  .frag-kpi {
+    grid-column: span 3;
+  }
+
+  .frag-kpi:nth-child(3),
+  .frag-actions {
+    display: none;
+  }
+
+  .frag-chart {
+    grid-column: 1 / -1;
   }
 }
 

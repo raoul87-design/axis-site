@@ -7,10 +7,8 @@ import { SplitText } from "gsap/SplitText"
 
 const MOTION = "(prefers-reduced-motion: no-preference)"
 const MOUSE = `${MOTION} and (hover: hover) and (pointer: fine)`
-// Only pin where the whole section fits below the nav; narrower means taller columns.
-const PIN = [[1200, 620], [1000, 720], [680, 820]]
-  .map(([w, h]) => `${MOUSE} and (min-width: ${w}px) and (min-height: ${h}px)`)
-  .join(", ")
+// Keep equal to the stacking query for .service in globals.css.
+const PIN = `${MOUSE} and (min-width: 900px) and (min-height: 620px)`
 
 const NAV_HEIGHT = 72
 const MAGNET_RADIUS = 80
@@ -85,20 +83,39 @@ function revealSection(section, els) {
   })
 }
 
-function pinServices(section, cols) {
+function addAgentSteps(tl, section, start, step) {
+  section.querySelectorAll(".frag-check").forEach((check, i) => {
+    tl.fromTo(check, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: step / 2, ease: "back.out(2)" }, start + i * step)
+  })
+  tl.fromTo(section.querySelector(".frag-time"), { opacity: 0 }, { opacity: 1, duration: step / 2 }, start + 3 * step)
+}
+
+// The only pin on the page. One timeline unit per panel, swaps around t = 1 and t = 2.
+function pinServices(section) {
+  const panels = gsap.utils.toArray(".service", section)
   const tl = gsap.timeline({
+    defaults: { ease: "none" },
     scrollTrigger: {
       trigger: section,
       start: `clamp(center center+=${NAV_HEIGHT / 2})`,
-      end: () => `+=${window.innerHeight * 0.6}`,
+      end: () => `+=${window.innerHeight * 2.2}`,
       pin: true,
       scrub: true,
     },
   })
-  cols.forEach((col, i) => {
-    tl.fromTo(col, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1, ease: "power2.out" }, i * 0.8)
+  tl.to(section.querySelectorAll(".services-progress i"), { scaleX: 1, duration: 1, stagger: 1 }, 0)
+  panels.slice(1).forEach((panel, i) => {
+    const t = i + 1
+    tl.fromTo(panels[i], { opacity: 1, y: 0 }, { opacity: 0, y: -30, duration: 0.18, immediateRender: false }, t - 0.15)
+    tl.fromTo(panel, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.18 }, t - 0.03)
+    tl.set(panel, { zIndex: t }, t) // the visible panel stays selectable
   })
-  tl.to({}, { duration: 0.3 }) // short hold before the pin releases
+  addAgentSteps(tl, section, 1.2, 0.15)
+}
+
+function agentOnScroll(section) {
+  const trigger = section.querySelector(".frag-agent")
+  addAgentSteps(gsap.timeline({ scrollTrigger: { trigger, start: "top 80%", end: "top 40%", scrub: 0.6 } }), section, 0, 1)
 }
 
 function magneticCta() {
@@ -158,10 +175,10 @@ export default function Motion() {
       // In page order, so the pin's extra scroll distance reaches later sections.
       document.querySelectorAll("main > .section").forEach((section) => {
         const els = gsap.utils.toArray("[data-reveal]", section)
-        const pinned = conditions.pin && section.id === "wat-we-doen"
-        const cols = pinned ? els.filter((el) => el.matches(".model-col")) : []
-        revealSection(section, els.filter((el) => !cols.includes(el)))
-        if (pinned) pinServices(section, cols)
+        revealSection(section, els)
+        if (section.id !== "wat-we-doen") return
+        if (conditions.pin) pinServices(section)
+        else agentOnScroll(section)
       })
     })
 

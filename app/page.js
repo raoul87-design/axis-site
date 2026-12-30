@@ -1,6 +1,6 @@
 import HeroMesh from "./HeroMesh"
-import OrderGrid from "./OrderGrid"
 import Motion from "./Motion"
+import Services from "./Services"
 
 function Nav() {
   return (
@@ -51,23 +51,6 @@ function Cols({ items }) {
         </div>
       ))}
     </div>
-  )
-}
-
-function WatWeDoen() {
-  const cols = [
-    { title: "Interne tooling", body: "Dashboards, pipelines en workflows die nu in Excel en losse tools rondzwerven. Eén plek waar het klopt, gebouwd om het proces van dit bedrijf, niet om een standaardpakket." },
-    { title: "AI waar het werkt", body: "Repeterend werk automatiseren, informatie ontsluiten, agents die een taak echt afmaken. Geen AI om de AI, wel waar het uren scheelt." },
-    { title: "Platformen en apps", body: "Van eerste idee tot werkend product. Webapplicaties, klantportalen, interne platformen." },
-  ]
-  return (
-    <section id="wat-we-doen" className="section">
-      <div className="wrap">
-        <p className="mono section-label" data-reveal>Wat we doen</p>
-        <OrderGrid />
-        <Cols items={cols} />
-      </div>
-    </section>
   )
 }
 
@@ -277,7 +260,7 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <WatWeDoen />
+        <Services />
         <Werk />
         <Model />
         <Studio />
