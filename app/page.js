@@ -57,7 +57,7 @@ function Cols({ items }) {
 const STAYD_CASE = [
   { title: "Het probleem", body: "Personal trainers verliezen klanten niet tijdens de sessie, maar op de dagen ertussen. De coach maakt een plan, de klant valt stil, en pas bij de volgende afspraak blijkt dat er niets van terecht is gekomen. Bestaande coachingsoftware lost dat niet op: die verwacht dat de klant een app opent die hij vergeet." },
   { title: "De keuze", body: "Geen eigen app, maar WhatsApp. Daar zit de klant al. Elke ochtend één bericht met wat hij vandaag gaat doen, elke avond één vraag of het gelukt is. De coach ziet in zijn dashboard wie op koers ligt en wie afglijdt, voordat die klant opzegt." },
-  { title: "Wat er staat", body: "Een werkend platform: dagelijkse check-ins via WhatsApp, een AI-coach die het plan van de trainer kent, voeding- en trainingsregistratie, en een dashboard waarin de coach zijn hele klantenbestand ziet. Gebouwd naast een fulltime baan, in iteraties, met echte gebruikers vanaf de eerste week." },
+  { title: "Wat er staat", body: "Een werkend platform: dagelijkse check-ins via WhatsApp, een AI-coach die het plan van de trainer kent, voeding- en trainingsregistratie, en een dashboard waarin de coach zijn hele klantenbestand ziet. Gebouwd in iteraties, met echte gebruikers vanaf de eerste week." },
 ]
 
 function StaydVisual() {
