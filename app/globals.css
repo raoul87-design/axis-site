@@ -305,6 +305,21 @@ button:focus-visible {
   }
 }
 
+/* ── Wat we doen: scroll-driven dots ── */
+.order-grid {
+  display: block;
+  width: 100%;
+  height: 280px;
+  margin-bottom: 48px;
+}
+
+@media (max-width: 679.98px) {
+  .order-grid {
+    height: 200px;
+    margin-bottom: 32px;
+  }
+}
+
 /* ── Ventures ── */
 .section-label {
   margin-bottom: var(--space-3);

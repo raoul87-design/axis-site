@@ -1,4 +1,5 @@
 import HeroMesh from "./HeroMesh"
+import OrderGrid from "./OrderGrid"
 import ScrollReveal from "./ScrollReveal"
 
 function Nav() {
@@ -63,6 +64,7 @@ function WatWeDoen() {
     <section id="wat-we-doen" className="section">
       <div className="wrap">
         <p className="mono section-label" data-reveal>Wat we doen</p>
+        <OrderGrid />
         <Cols items={cols} delay={80} />
       </div>
     </section>
