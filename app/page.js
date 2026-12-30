@@ -46,7 +46,7 @@ function Cols({ items }) {
       {items.map((c) => (
         <div key={c.title} className="model-col" data-reveal>
           {c.n && <p className="mono model-col-n">{c.n}</p>}
-          <p className="display display-md model-col-title">{c.title}</p>
+          <h3 className="display display-md model-col-title">{c.title}</h3>
           <p className="model-col-body">{c.body}</p>
         </div>
       ))}
@@ -111,7 +111,7 @@ function Werk() {
   return (
     <section id="werk" className="section">
       <div className="wrap">
-        <p className="mono section-label" data-reveal>Werk</p>
+        <h2 className="mono section-label" data-reveal>Gebouwde producten</h2>
         <div className="ventures">
           <article
             className="venture venture-stayd"
@@ -126,9 +126,9 @@ function Werk() {
                 <span className="venture-num mono">01</span>
                 <span className="venture-underline" />
               </div>
-              <p className="display venture-name">
+              <h3 className="display venture-name">
                 stayd<span style={{ color: "var(--stayd)" }}>.</span>
-              </p>
+              </h3>
               <p className="mono venture-status" style={{ color: "var(--stayd)" }}>Live · eigen product</p>
               <p className="venture-desc">
                 Dagelijkse accountability voor personal trainers en hun klanten. Een coach maakt het
@@ -169,7 +169,7 @@ function Werk() {
                 <span className="venture-num mono">02</span>
                 <span className="venture-underline" />
               </div>
-              <p className="display venture-name">The Switch</p>
+              <h3 className="display venture-name">The Switch</h3>
               <p className="mono venture-status" style={{ color: "var(--switch)" }}>In aanbouw</p>
               <p className="venture-desc">
                 The Switch, een platform in aanbouw. Nog niet live. Meer volgt zodra er iets te
@@ -195,7 +195,7 @@ function Model() {
   return (
     <section id="model" className="section">
       <div className="wrap">
-        <p className="mono section-label" data-reveal>Model</p>
+        <h2 className="mono section-label" data-reveal>Hoe we werken</h2>
         <p className="display display-statement model-statement" data-reveal>
           Wij beginnen bij het vraagstuk, bouwen in weken wat daaruit volgt, en leveren iets op dat
           zonder ons blijft draaien.
@@ -216,32 +216,35 @@ function Studio() {
   ]
   return (
     <section id="studio" className="section studio">
-      <div className="wrap studio-grid">
-        <div>
-          <p className="display display-statement studio-statement" data-reveal>
-            Vijftien jaar in commerciële en technische rollen, van senior consultant tot directie.
-            Een bedrijf doorgronden en er iets voor bouwen zijn voor mij nooit twee aparte vakken
-            geweest.
-          </p>
-          <div className="studio-person" data-reveal>
-            <p>Raoul Steenkamp</p>
-            <a href="https://www.linkedin.com/in/raoulsteenkamp/" target="_blank" rel="noopener noreferrer" className="venture-link venture-link-stayd">
-              LinkedIn <span aria-hidden="true">→</span>
-            </a>
-          </div>
-          <p className="studio-network" data-reveal>
-            Voor wat de studio zelf niet bouwt, staat een netwerk van specialisten klaar. Per
-            opdracht samengesteld, niet vooraf vastgelegd.
-          </p>
-        </div>
-        <dl className="studio-facts">
-          {facts.map((f) => (
-            <div key={f.k} className="studio-fact" data-reveal>
-              <dt className="mono">{f.k}</dt>
-              <dd>{f.v}</dd>
+      <div className="wrap">
+        <h2 className="mono section-label" data-reveal>Over Axis</h2>
+        <div className="studio-grid">
+          <div>
+            <p className="display display-statement studio-statement" data-reveal>
+              Vijftien jaar in commerciële en technische rollen, van senior consultant tot directie.
+              Een bedrijf doorgronden en er iets voor bouwen zijn voor mij nooit twee aparte vakken
+              geweest.
+            </p>
+            <div className="studio-person" data-reveal>
+              <p>Raoul Steenkamp</p>
+              <a href="https://www.linkedin.com/in/raoulsteenkamp/" target="_blank" rel="noopener noreferrer" className="venture-link venture-link-stayd">
+                LinkedIn <span aria-hidden="true">→</span>
+              </a>
             </div>
-          ))}
-        </dl>
+            <p className="studio-network" data-reveal>
+              Voor wat de studio zelf niet bouwt, staat een netwerk van specialisten klaar. Per
+              opdracht samengesteld, niet vooraf vastgelegd.
+            </p>
+          </div>
+          <dl className="studio-facts">
+            {facts.map((f) => (
+              <div key={f.k} className="studio-fact" data-reveal>
+                <dt className="mono">{f.k}</dt>
+                <dd>{f.v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
     </section>
   )
@@ -251,6 +254,7 @@ function Contact() {
   return (
     <section id="contact" className="section contact">
       <div className="wrap">
+        <h2 className="mono section-label" data-reveal>Contact</h2>
         <h3 className="display display-statement" data-reveal>Begin met een werksessie</h3>
         <p className="contact-body" data-reveal>
           Niemand stuurt een mail waarin staat &lsquo;ik wil een platform&rsquo;. Daarom begint het met een

@@ -107,7 +107,7 @@ export default function Services() {
     <section id="wat-we-doen" className="section services">
       <div className="wrap">
         <div className="services-head">
-          <p className="mono section-label" data-reveal>Wat we doen</p>
+          <h2 className="mono section-label" data-reveal>Maatwerk software en interne tooling</h2>
           <div className="services-progress" aria-hidden="true">
             {PANELS.map((p) => <span key={p.title}><i /></span>)}
           </div>

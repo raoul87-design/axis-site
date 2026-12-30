@@ -554,11 +554,15 @@ button:focus-visible {
 /* Pinned on a taller window: let the visuals fill it. */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) and (min-width: 900px) and (min-height: 760px) {
   .frag {
-    min-height: min(100vh - 330px, 560px);
+    min-height: min(100vh - 330px, 500px);
   }
 
   .frag-chart svg {
-    height: min(100vh - 590px, 270px);
+    height: min(100vh - 590px, 210px);
+  }
+
+  .frag-actions {
+    gap: 30px;
   }
 
   .frag-agent {
@@ -593,8 +597,16 @@ button:focus-visible {
   }
 }
 
+/* One line, also in the fallback font: a wrap that disappears shifts the page. */
+@media (min-width: 360px) {
+  .section-label {
+    white-space: nowrap;
+  }
+}
+
 /* ── Ventures ── */
 .section-label {
+  font-weight: 400;
   margin-bottom: var(--space-3);
 }
 
