@@ -137,6 +137,15 @@ button:focus-visible {
   padding: 0 24px;
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .section {
   padding: var(--space-12) 0;
   border-top: 1px solid var(--line);
