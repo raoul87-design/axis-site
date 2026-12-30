@@ -97,7 +97,7 @@ function pinServices(section) {
     defaults: { ease: "none" },
     scrollTrigger: {
       trigger: section,
-      start: `clamp(center center+=${NAV_HEIGHT / 2})`,
+      start: `top ${NAV_HEIGHT}`,
       end: () => `+=${window.innerHeight * 2.2}`,
       pin: true,
       scrub: true,
