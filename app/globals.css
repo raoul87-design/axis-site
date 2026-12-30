@@ -148,16 +148,12 @@ button:focus-visible {
   }
 }
 
-/* ── Scroll reveal ── */
-[data-reveal] {
-  opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 600ms ease-out, transform 600ms ease-out;
-}
-
-[data-reveal].is-visible {
-  opacity: 1;
-  transform: translateY(0);
+/* ── Start states for Motion.js — without JS or with reduced motion everything just shows ── */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal],
+  .hero-h1-line {
+    opacity: 0;
+  }
 }
 
 /* ── Nav ── */
@@ -255,23 +251,12 @@ button:focus-visible {
 .hero-h1-line {
   display: block;
   white-space: nowrap;
-  opacity: 0;
-  transform: translateY(16px);
-  animation: heroLineIn 700ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @media (max-width: 680px) {
   .hero-h1-line {
     white-space: normal;
   }
-}
-
-.hero-h1-line:first-child {
-  animation-delay: 100ms;
-}
-
-.hero-h1-line:last-child {
-  animation-delay: 280ms;
 }
 
 .hero-h1-cursive {
@@ -282,10 +267,10 @@ button:focus-visible {
 .hero-fade {
   opacity: 0;
   transform: translateY(10px);
-  animation: heroLineIn 700ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: heroFadeIn 700ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-@keyframes heroLineIn {
+@keyframes heroFadeIn {
   to {
     opacity: 1;
     transform: translateY(0);
@@ -560,22 +545,6 @@ button:focus-visible {
   margin-bottom: var(--space-1);
 }
 
-.model-col.is-visible .model-col-n {
-  animation: modelNumeralFlash 1200ms ease-out forwards;
-}
-
-@keyframes modelNumeralFlash {
-  0% {
-    color: var(--dim);
-  }
-  33% {
-    color: var(--stayd);
-  }
-  100% {
-    color: var(--dim);
-  }
-}
-
 .model-col-title {
   color: var(--txt);
   margin-bottom: var(--space-1);
@@ -645,6 +614,7 @@ button:focus-visible {
 }
 
 .contact-cta em {
+  display: inline-block; /* transformable by the magnetic effect */
   font-style: italic;
   font-weight: 420;
 }
@@ -673,23 +643,10 @@ button:focus-visible {
 
 /* ── Reduced motion — hard off, show end state immediately ── */
 @media (prefers-reduced-motion: reduce) {
-  .hero-fade,
-  .hero-h1-line {
+  .hero-fade {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
-  }
-
-  [data-reveal] {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-
-  .model-col-n,
-  .model-col.is-visible .model-col-n {
-    animation: none !important;
-    color: var(--dim) !important;
   }
 
   .venture-underline,

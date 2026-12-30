@@ -1,6 +1,6 @@
 import HeroMesh from "./HeroMesh"
 import OrderGrid from "./OrderGrid"
-import ScrollReveal from "./ScrollReveal"
+import Motion from "./Motion"
 
 function Nav() {
   return (
@@ -40,12 +40,12 @@ function Hero() {
   )
 }
 
-function Cols({ items, delay }) {
+function Cols({ items }) {
   return (
     <div className="model-cols">
-      {items.map((c, i) => (
-        <div key={c.title} className="model-col" data-reveal style={{ transitionDelay: `${delay + i * 80}ms` }}>
-          {c.n && <p className="mono model-col-n" style={{ animationDelay: `${delay + i * 80}ms` }}>{c.n}</p>}
+      {items.map((c) => (
+        <div key={c.title} className="model-col" data-reveal>
+          {c.n && <p className="mono model-col-n">{c.n}</p>}
           <p className="display display-md model-col-title">{c.title}</p>
           <p className="model-col-body">{c.body}</p>
         </div>
@@ -65,7 +65,7 @@ function WatWeDoen() {
       <div className="wrap">
         <p className="mono section-label" data-reveal>Wat we doen</p>
         <OrderGrid />
-        <Cols items={cols} delay={80} />
+        <Cols items={cols} />
       </div>
     </section>
   )
@@ -127,7 +127,7 @@ function Werk() {
           <article
             className="venture venture-stayd"
             data-reveal
-            style={{ "--v-color": "var(--stayd)", transitionDelay: "80ms" }}
+            style={{ "--v-color": "var(--stayd)" }}
           >
             <div className="venture-visual venture-visual-stayd" aria-hidden="true">
               <StaydVisual />
@@ -154,7 +154,7 @@ function Werk() {
           <article
             className="venture venture-switch"
             data-reveal
-            style={{ "--v-color": "var(--switch)", transitionDelay: "160ms" }}
+            style={{ "--v-color": "var(--switch)" }}
           >
             <div className="venture-visual venture-visual-switch" aria-hidden="true">
               <svg viewBox="0 0 200 200" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
@@ -181,7 +181,7 @@ function Werk() {
             </div>
           </article>
         </div>
-        <p className="mono ventures-more" data-reveal style={{ transitionDelay: "240ms" }}>
+        <p className="mono ventures-more" data-reveal>
           Eigen producten, gebouwd om te bewijzen dat het kan.
         </p>
       </div>
@@ -199,11 +199,11 @@ function Model() {
     <section id="model" className="section">
       <div className="wrap">
         <p className="mono section-label" data-reveal>Model</p>
-        <p className="display display-statement model-statement" data-reveal style={{ transitionDelay: "80ms" }}>
+        <p className="display display-statement model-statement" data-reveal>
           Wij beginnen bij het vraagstuk, bouwen in weken wat daaruit volgt, en leveren iets op dat
           zonder ons blijft draaien.
         </p>
-        <Cols items={cols} delay={160} />
+        <Cols items={cols} />
       </div>
     </section>
   )
@@ -226,14 +226,14 @@ function Studio() {
             Een bedrijf doorgronden en er iets voor bouwen zijn voor mij nooit twee aparte vakken
             geweest.
           </p>
-          <p className="studio-network" data-reveal style={{ transitionDelay: "80ms" }}>
+          <p className="studio-network" data-reveal>
             Voor wat de studio zelf niet bouwt, staat een netwerk van specialisten klaar. Per
             opdracht samengesteld, niet vooraf vastgelegd.
           </p>
         </div>
         <dl className="studio-facts">
-          {facts.map((f, i) => (
-            <div key={f.k} className="studio-fact" data-reveal style={{ transitionDelay: `${i * 80}ms` }}>
+          {facts.map((f) => (
+            <div key={f.k} className="studio-fact" data-reveal>
               <dt className="mono">{f.k}</dt>
               <dd>{f.v}</dd>
             </div>
@@ -251,7 +251,7 @@ function Contact() {
         <a href="mailto:raoul@axisapp.nl" className="display display-hero contact-cta" data-reveal>
           <em>Iets bouwen? →</em>
         </a>
-        <p className="mono contact-address" data-reveal style={{ transitionDelay: "80ms" }}>
+        <p className="mono contact-address" data-reveal>
           raoul@axisapp.nl
         </p>
       </div>
@@ -273,7 +273,7 @@ function Footer() {
 export default function Home() {
   return (
     <>
-      <ScrollReveal />
+      <Motion />
       <Nav />
       <main>
         <Hero />
