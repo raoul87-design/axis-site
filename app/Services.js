@@ -11,9 +11,9 @@ function Check() {
 
 function Dashboard() {
   const kpis = [
-    { k: "Omzet Q4", v: "€ 412k" },
-    { k: "Pipeline", v: "38" },
-    { k: "Doorlooptijd", v: "6,2 dg" },
+    { k: "Omzet Q4", v: "€ 412k", d: "+12%" },
+    { k: "Pipeline", v: "38", d: "+5" },
+    { k: "Doorlooptijd", v: "6,2 dg", d: "−0,8" },
   ]
   const actions = [
     { c: "var(--accent-3)", t: "Offerte nabellen" },
@@ -26,21 +26,30 @@ function Dashboard() {
       {kpis.map((x) => (
         <div key={x.k} className="frag-card frag-kpi">
           <span className="frag-dim">{x.k}</span>
-          <span className="frag-value">{x.v}</span>
+          <span className="frag-figure">
+            <span className="frag-value" data-count={x.v}>{x.v}</span>
+            <span className="frag-delta">{x.d}</span>
+          </span>
         </div>
       ))}
       <div className="frag-card frag-chart">
         <span className="frag-dim">Omzet per maand</span>
-        <svg viewBox="0 0 240 100" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="frag-fill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#22c55e" stopOpacity="0.28" />
-              <stop offset="1" stopColor="#22c55e" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          <path d={`${line} V100 H0 Z`} fill="url(#frag-fill)" />
-          <path d={line} fill="none" stroke="#22c55e" strokeWidth="2" vectorEffect="non-scaling-stroke" />
-        </svg>
+        <div className="frag-plot">
+          <svg viewBox="0 0 240 100" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="frag-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#22c55e" stopOpacity="0.28" />
+                <stop offset="1" stopColor="#22c55e" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <path d={`${line} V100 H0 Z`} fill="url(#frag-fill)" />
+            <path className="frag-line" d={line} fill="none" stroke="#22c55e" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+          </svg>
+          <i className="frag-dot" />
+        </div>
+        <div className="frag-dim frag-months">
+          {["jul", "aug", "sep", "okt", "nov", "dec"].map((m) => <span key={m}>{m}</span>)}
+        </div>
       </div>
       <div className="frag-card frag-actions">
         <span className="frag-dim">Acties</span>
@@ -68,38 +77,49 @@ function Agent() {
           </p>
         ))}
       </div>
-      <p className="frag-dim frag-time">17 seconden</p>
+      <p className="frag-dim frag-time" data-count="17 seconden">17 seconden</p>
     </div>
   )
 }
 
 function Phone() {
   const rows = [
-    { c: "var(--switch)", a: "Intake nieuwe klant", b: "Vandaag, 10:30" },
-    { c: "var(--accent-3)", a: "Document ondertekenen", b: "Wacht op akkoord" },
-    { c: "var(--accent-4)", a: "Levering bevestigd", b: "Gisteren, 16:05" },
+    { c: "var(--switch)", icon: "M3 5h12v10H3zM3 8.5h12M6 3v3M12 3v3", a: "Intake nieuwe klant", b: "Vandaag, 10:30" },
+    { c: "var(--accent-3)", icon: "M5 2.5h5l3.5 3.5v9.5h-8.5zM7 9h4.5M7 12h4.5", a: "Document ondertekenen", b: "Wacht op akkoord" },
+    { c: "var(--accent-4)", icon: "M9 2.5l6 3v7l-6 3-6-3v-7zM3 5.5l6 3 6-3M9 8.5v7", a: "Levering bevestigd", b: "Gisteren, 16:05" },
   ]
   return (
     <div className="frag-phone">
       <p className="frag-phone-title">Overzicht</p>
       {rows.map((r) => (
         <div key={r.a} className="frag-row">
-          <i style={{ background: r.c }} />
+          <i style={{ background: r.c }}>
+            <svg viewBox="0 0 18 18" width="18" height="18">
+              <path d={r.icon} fill="none" stroke="#0b0f0d" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" />
+            </svg>
+          </i>
           <div>
             <p>{r.a}</p>
             <p className="frag-dim">{r.b}</p>
           </div>
         </div>
       ))}
-      <span className="frag-button">Nieuwe aanvraag</span>
+      <span className="frag-button">
+        Nieuwe aanvraag
+        <i className="frag-tap" />
+      </span>
+      <div className="frag-toast">
+        <span className="frag-toast-check"><Check /></span>
+        Aanvraag verstuurd
+      </div>
     </div>
   )
 }
 
 const PANELS = [
-  { title: "Interne tooling", body: "Dashboards, pipelines en workflows die nu in Excel en losse tools rondzwerven. Eén plek waar het klopt, gebouwd om het proces van dit bedrijf, niet om een standaardpakket.", Visual: Dashboard },
-  { title: "AI waar het werkt", body: "Repeterend werk automatiseren, informatie ontsluiten, agents die een taak echt afmaken. Geen AI om de AI, wel waar het uren scheelt.", Visual: Agent },
-  { title: "Platformen en apps", body: "Van eerste idee tot werkend product. Webapplicaties, klantportalen, interne platformen.", Visual: Phone },
+  { title: "Interne tooling", body: "Dashboards, pipelines en workflows die nu in Excel en losse tools rondzwerven. Eén plek waar het klopt, gebouwd om het proces van dit bedrijf, niet om een standaardpakket.", glow: "var(--stayd)", Visual: Dashboard },
+  { title: "AI waar het werkt", body: "Repeterend werk automatiseren, informatie ontsluiten, agents die een taak echt afmaken. Geen AI om de AI, wel waar het uren scheelt.", glow: "var(--switch)", Visual: Agent },
+  { title: "Platformen en apps", body: "Van eerste idee tot werkend product. Webapplicaties, klantportalen, interne platformen.", glow: "var(--accent-4)", Visual: Phone },
 ]
 
 export default function Services() {
@@ -113,14 +133,14 @@ export default function Services() {
           </div>
         </div>
         <div className="services-panels">
-          {PANELS.map(({ title, body, Visual }, i) => (
+          {PANELS.map(({ title, body, glow, Visual }, i) => (
             <div key={title} className="service">
               <div data-reveal>
                 <p className="mono service-num">0{i + 1}</p>
                 <h3 className="display service-title">{title}</h3>
                 <p className="service-body">{body}</p>
               </div>
-              <div className="frag" aria-hidden="true" data-reveal>
+              <div className="frag" style={{ "--glow": glow }} aria-hidden="true" data-reveal>
                 <Visual />
               </div>
             </div>

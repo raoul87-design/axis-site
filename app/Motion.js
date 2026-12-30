@@ -83,16 +83,87 @@ function revealSection(section, els) {
   })
 }
 
-function addAgentSteps(tl, section, start, step) {
-  section.querySelectorAll(".frag-check").forEach((check, i) => {
-    tl.fromTo(check, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: step / 2, ease: "back.out(2)" }, start + i * step)
+// Counts the first number in data-count ("€ 412k") up from zero.
+function countUp(el, vars) {
+  const text = el.dataset.count
+  const [match] = text.match(/\d+(,\d+)?/)
+  const decimals = match.split(",")[1]?.length ?? 0
+  const state = { v: 0 }
+  const render = () => {
+    el.textContent = text.replace(match, state.v.toFixed(decimals).replace(".", ","))
+  }
+  render()
+  return gsap.to(state, { v: Number(match.replace(",", ".")), ease: "power1.out", ...vars, onUpdate: render })
+}
+
+function kpiTimeline(frag) {
+  const tl = gsap.timeline()
+  frag.querySelectorAll(".frag-value").forEach((el, i) => tl.add(countUp(el, { duration: 1 }), i * 0.15))
+  tl.fromTo(frag.querySelectorAll(".frag-delta"), { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.15 }, 0.7)
+  return tl
+}
+
+// The line draws from left to right with the dot riding on its tip.
+function chartTimeline(frag) {
+  const path = frag.querySelector(".frag-line")
+  const dot = frag.querySelector(".frag-dot")
+  const total = path.getTotalLength()
+  const points = Array.from({ length: 61 }, (_, i) => path.getPointAtLength((total * i) / 60))
+  const state = { x: 0 }
+  const place = () => {
+    const i = Math.max(1, points.findIndex((p) => p.x >= state.x * 240 - 0.01))
+    const [a, b] = [points[i - 1], points[i]]
+    const y = gsap.utils.mapRange(a.x, b.x, a.y, b.y, state.x * 240)
+    gsap.set(dot, { x: 0, y: 0, xPercent: state.x * 100, yPercent: y })
+  }
+  place()
+  return gsap
+    .timeline({ defaults: { ease: "none" } })
+    .to(state, { x: 1, duration: 1, onUpdate: place }, 0)
+    .fromTo(frag.querySelector(".frag-plot svg"), { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1 }, 0)
+    .fromTo(frag.querySelectorAll(".frag-action"), { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.2, ease: "power2.out" }, 0.45)
+}
+
+function agentTimeline(frag) {
+  const tl = gsap.timeline()
+  const time = frag.querySelector(".frag-time")
+  tl.fromTo(frag.querySelector(".frag-bubble"), { opacity: 0, y: 24, scale: 0.9, transformOrigin: "100% 100%" }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "back.out(1.6)" }, 0)
+  tl.fromTo(time, { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.6)
+  tl.add(countUp(time, { duration: 2.9, ease: "none" }), 0.7)
+  frag.querySelectorAll(".frag-step").forEach((step, i) => {
+    tl.fromTo(step, { opacity: 0.25, x: 12 }, { opacity: 1, x: 0, duration: 0.4, ease: "power2.out" }, 0.7 + i)
+    tl.fromTo(step.querySelector(".frag-check"), { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, 1.1 + i)
   })
-  tl.fromTo(section.querySelector(".frag-time"), { opacity: 0 }, { opacity: 1, duration: step / 2 }, start + 3 * step)
+  return tl
+}
+
+function phoneTimeline(frag) {
+  const get = (s) => frag.querySelector(s)
+  return gsap
+    .timeline({ defaults: { ease: "power2.out" } })
+    .fromTo(get(".frag-phone"), { y: 70, scale: 0.92 }, { y: 0, scale: 1, duration: 0.8 }, 0)
+    .fromTo(frag.querySelectorAll(".frag-row"), { opacity: 0, x: 32 }, { opacity: 1, x: 0, duration: 0.5, stagger: 0.35 }, 0.4)
+    .fromTo(get(".frag-button"), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4 }, 1.5)
+    .to(get(".frag-button"), { keyframes: { scale: [1, 0.94, 1] }, duration: 0.4 }, 2.1)
+    .fromTo(get(".frag-tap"), { scale: 0, opacity: 0.55 }, { scale: 5, opacity: 0, duration: 0.5, immediateRender: false }, 2.2)
+    .fromTo(get(".frag-toast"), { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.4)" }, 2.6)
 }
 
 // The only pin on the page. One timeline unit per panel, swaps around t = 1 and t = 2.
 function pinServices(section) {
   const panels = gsap.utils.toArray(".service", section)
+  const [dash, agent, phone] = gsap.utils.toArray(".frag", section)
+
+  // Eased in late: on page load only the hero's own gradient is visible.
+  gsap.fromTo(section, { "--glow-in": 0 }, {
+    "--glow-in": 1,
+    ease: "power2.in",
+    scrollTrigger: { trigger: section, start: "clamp(top bottom)", end: `top ${NAV_HEIGHT}`, scrub: true },
+  })
+
+  // The figures count while the section scrolls in, the rest plays during the pin.
+  ScrollTrigger.create({ animation: kpiTimeline(dash), trigger: section, start: "top 60%", end: `top ${NAV_HEIGHT}`, scrub: 0.6 })
+
   const tl = gsap.timeline({
     defaults: { ease: "none" },
     scrollTrigger: {
@@ -103,6 +174,8 @@ function pinServices(section) {
       scrub: true,
     },
   })
+  const play = (child, at, length) => tl.add(child.timeScale(child.duration() / length), at)
+
   tl.to(section.querySelectorAll(".services-progress i"), { scaleX: 1, duration: 1, stagger: 1 }, 0)
   panels.slice(1).forEach((panel, i) => {
     const t = i + 1
@@ -110,12 +183,18 @@ function pinServices(section) {
     tl.fromTo(panel, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.18 }, t - 0.03)
     tl.set(panel, { zIndex: t }, t) // the visible panel stays selectable
   })
-  addAgentSteps(tl, section, 1.2, 0.15)
+  play(chartTimeline(dash), 0, 0.6)
+  play(agentTimeline(agent), 1.03, 0.62)
+  play(phoneTimeline(phone), 2, 0.75)
 }
 
-function agentOnScroll(section) {
-  const trigger = section.querySelector(".frag-agent")
-  addAgentSteps(gsap.timeline({ scrollTrigger: { trigger, start: "top 80%", end: "top 40%", scrub: 0.6 } }), section, 0, 1)
+// Stacked panels: every visual plays while it scrolls through the screen.
+function playServices(section) {
+  const [dash, agent, phone] = gsap.utils.toArray(".frag", section)
+  const dashboard = gsap.timeline().add(kpiTimeline(dash), 0).add(chartTimeline(dash), 0.3)
+  ;[[dash, dashboard], [agent, agentTimeline(agent)], [phone, phoneTimeline(phone)]].forEach(([trigger, animation]) => {
+    ScrollTrigger.create({ animation, trigger, start: "top 75%", end: "top 20%", scrub: 0.6 })
+  })
 }
 
 function magneticCta() {
@@ -178,8 +257,11 @@ export default function Motion() {
         revealSection(section, els)
         if (section.id !== "wat-we-doen") return
         if (conditions.pin) pinServices(section)
-        else agentOnScroll(section)
+        else playServices(section)
       })
+      return () => {
+        document.querySelectorAll("[data-count]").forEach((el) => (el.textContent = el.dataset.count))
+      }
     })
 
     // The pin adds height above later sections, so redo the jump of a deep link.
