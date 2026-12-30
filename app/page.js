@@ -54,6 +54,12 @@ function Cols({ items }) {
   )
 }
 
+const STAYD_CASE = [
+  { title: "Het probleem", body: "Personal trainers verliezen klanten niet tijdens de sessie, maar op de dagen ertussen. De coach maakt een plan, de klant valt stil, en pas bij de volgende afspraak blijkt dat er niets van terecht is gekomen. Bestaande coachingsoftware lost dat niet op: die verwacht dat de klant een app opent die hij vergeet." },
+  { title: "De keuze", body: "Geen eigen app, maar WhatsApp. Daar zit de klant al. Elke ochtend één bericht met wat hij vandaag gaat doen, elke avond één vraag of het gelukt is. De coach ziet in zijn dashboard wie op koers ligt en wie afglijdt, voordat die klant opzegt." },
+  { title: "Wat er staat", body: "Een werkend platform: dagelijkse check-ins via WhatsApp, een AI-coach die het plan van de trainer kent, voeding- en trainingsregistratie, en een dashboard waarin de coach zijn hele klantenbestand ziet. Gebouwd naast een fulltime baan, in iteraties, met echte gebruikers vanaf de eerste week." },
+]
+
 function StaydVisual() {
   const days = ["M", "D", "W", "D", "V", "Z", "Z"]
   const done = [0, 1, 3]
@@ -132,6 +138,14 @@ function Werk() {
                 stayd.nl <span aria-hidden="true">→</span>
               </a>
             </div>
+            <div className="case">
+              {STAYD_CASE.map((c) => (
+                <div key={c.title}>
+                  <h4 className="display display-md case-title">{c.title}</h4>
+                  <p className="case-body">{c.body}</p>
+                </div>
+              ))}
+            </div>
           </article>
 
           <article
@@ -209,6 +223,12 @@ function Studio() {
             Een bedrijf doorgronden en er iets voor bouwen zijn voor mij nooit twee aparte vakken
             geweest.
           </p>
+          <div className="studio-person" data-reveal>
+            <p>Raoul Steenkamp</p>
+            <a href="https://www.linkedin.com/in/raoulsteenkamp/" target="_blank" rel="noopener noreferrer" className="venture-link venture-link-stayd">
+              LinkedIn <span aria-hidden="true">→</span>
+            </a>
+          </div>
           <p className="studio-network" data-reveal>
             Voor wat de studio zelf niet bouwt, staat een netwerk van specialisten klaar. Per
             opdracht samengesteld, niet vooraf vastgelegd.
@@ -231,6 +251,13 @@ function Contact() {
   return (
     <section id="contact" className="section contact">
       <div className="wrap">
+        <h3 className="display display-statement" data-reveal>Begin met een werksessie</h3>
+        <p className="contact-body" data-reveal>
+          Niemand stuurt een mail waarin staat &lsquo;ik wil een platform&rsquo;. Daarom begint het met een
+          dagdeel. We lopen door het bedrijf, ik stel de vervelende vragen, en aan het eind weet je wat er
+          gebouwd moet worden, wat het ongeveer kost en of het die investering waard is. Geen
+          verplichting daarna.
+        </p>
         <a href="mailto:raoul@axisapp.nl" className="display display-hero contact-cta" data-reveal>
           <em>Iets bouwen? →</em>
         </a>
